@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>反射神経ブロック叩きゲーム</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:sans-serif;
+}
+
+#game{
+  width:400px;
+  height:400px;
+  margin:20px auto;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  grid-template-rows:repeat(5,1fr);
+  gap:5px;
+}
+
+.block{
+  background:#ccc;
+  cursor:pointer;
+}
+
+.active{
+  background:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>反射神経ブロック叩きゲーム</h1>
+
+<p>赤いブロックをクリック！</p>
+
+<p>スコア: <span id="score">0</span></p>
+<p>残り時間: <span id="time">30</span> 秒</p>
+
+<div id="game"></div>
+
+<script>
+
+let score = 0;
+let time = 30;
+let blocks = [];
+let gameStarted = false;
+
+const game = document.getElementById("game");
+
+for(let i=0;i<25;i++){
+  let block = document.createElement("div");
+  block.className="block";
+
+  block.onclick=function(){
+
+    if(!gameStarted){
+      startGame();
+      gameStarted=true;
+    }
+
+    if(block.classList.contains("active")){
+      score++;
+      document.getElementById("score").textContent=score;
+      block.classList.remove("active");
+    }
+
+  }
+
+  game.appendChild(block);
+  blocks.push(block);
+}
+
+function randomBlock(){
+
+  blocks.forEach(b=>b.classList.remove("active"));
+
+  let index = Math.floor(Math.random()*blocks.length);
+  blocks[index].classList.add("active");
+
+}
+
+function startGame(){
+
+  let gameLoop = setInterval(randomBlock,700);
+
+  let timer = setInterval(function(){
+
+    time--;
+    document.getElementById("time").textContent=time;
+
+    if(time<=0){
+      clearInterval(timer);
+      clearInterval(gameLoop);
+
+      blocks.forEach(b=>b.classList.remove("active"));
+
+      alert("ゲーム終了！スコア: " + score);
+    }
+
+  },1000);
+
+}
+
+</script>
+
+</body>
+</html>
